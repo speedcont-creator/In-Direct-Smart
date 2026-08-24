@@ -19,10 +19,15 @@ body {
   color: #222;
 }
 
-/* 상단 메인 영역 */
+
+/* =========================
+   상단 메인 영역 - P 스타일
+========================= */
 
 header {
-  min-height: 420px;
+
+  height: 420px;
+
   padding: 40px 20px;
 
   background:
@@ -33,68 +38,102 @@ header {
     url("main-bg.jpg") center/cover no-repeat;
 
   display: flex;
+
   flex-direction: column;
+
   justify-content: center;
+
   align-items: center;
 
   text-align: center;
+
+  box-shadow:
+    0 4px 12px rgba(0,0,0,0.2);
 }
 
 
-/* 회사 로고 */
+/* 회사 로고 - 기존보다 작게 */
 
 .company-logo {
-  width: 210px;
-  max-height: 110px;
+
+  width: 200px;
+
+  max-height: 90px;
+
   object-fit: contain;
-  margin-bottom: 18px;
+
+  background: white;
+
+  padding: 5px 10px;
+
+  margin-bottom: 15px;
 }
 
 
 /* 회사명 */
 
 h1 {
+
   margin: 0;
+
   color: white;
-  font-size: clamp(34px,5vw,55px);
-  font-weight: 800;
+
+  font-size: 2.2rem;
+
+  font-weight: 700;
+
+  letter-spacing: -1px;
 }
+
+
+/* "인" 파란색 */
 
 h1 .in {
-  color: #149bd7;
+
+  color: #007bff;
 }
 
 
-/* 대표 상담전화 */
+/* 상담전화 */
 
 .main-phone {
-  margin-top: 20px;
 
-  padding: 12px 24px;
+  margin-top: 10px;
 
-  border-radius: 30px;
+  padding: 8px 16px;
 
-  background: rgba(0,0,0,0.35);
+  border-radius: 12px;
 
-  border: 1px solid rgba(255,255,255,0.5);
+  background:
+    rgba(255,255,255,0.20);
 
-  color: white;
+  border: none;
 
-  font-size: 22px;
+  color: #00aaff;
+
+  font-size: 1.3rem;
+
   font-weight: 700;
 }
 
 
-/* 보험사 영역 */
+
+/* =========================
+   보험사 영역
+========================= */
 
 .wrap {
+
   max-width: 1180px;
+
   margin: auto;
 
   padding: 55px 20px 80px;
 }
 
+
 .section-title {
+
   text-align: center;
 
   font-size: 28px;
@@ -103,7 +142,10 @@ h1 .in {
 }
 
 
-/* 보험사 카드 */
+
+/* =========================
+   보험사 카드
+========================= */
 
 .grid {
 
@@ -146,7 +188,8 @@ h1 .in {
 }
 
 
-/* 로고 이미지 공간 */
+
+/* 보험사 로고 이미지 */
 
 .logo-area {
 
@@ -172,6 +215,7 @@ h1 .in {
 }
 
 
+
 /* 보험사 이름 */
 
 .company-name {
@@ -182,6 +226,7 @@ h1 .in {
 
   margin-top: 5px;
 }
+
 
 
 /* 전화번호 */
@@ -198,14 +243,13 @@ h1 .in {
 }
 
 
-/* 전화번호 클릭 */
-
 .phone-number a {
 
   color: #0878c9;
 
   text-decoration: none;
 }
+
 
 
 /* 보험료 확인 버튼 */
@@ -240,6 +284,7 @@ h1 .in {
 }
 
 
+
 /* 하단 */
 
 footer {
@@ -254,6 +299,7 @@ footer {
 }
 
 
+
 /* 태블릿 */
 
 @media(max-width:850px) {
@@ -266,15 +312,37 @@ footer {
 }
 
 
+
 /* 스마트폰 */
 
 @media(max-width:520px) {
 
   header {
-    min-height: 350px;
+
+    height: 350px;
   }
 
+
+  .company-logo {
+
+    width: 170px;
+  }
+
+
+  h1 {
+
+    font-size: 1.9rem;
+  }
+
+
+  .main-phone {
+
+    font-size: 1.1rem;
+  }
+
+
   .grid {
+
     grid-template-columns: 1fr;
   }
 
@@ -288,16 +356,24 @@ footer {
 <body>
 
 
+
+<!-- =========================
+     상단
+========================= -->
+
 <header>
+
 
 <img
   src="logo.png"
   class="company-logo"
-  alt="인 다이렉트 스마트">
+  alt="인 다이렉트 스마트 로고">
 
 
 <h1>
+
 <span class="in">인</span> 다이렉트 스마트
+
 </h1>
 
 
@@ -307,7 +383,9 @@ footer {
 
 </div>
 
+
 </header>
+
 
 
 
@@ -325,11 +403,13 @@ footer {
 <div class="grid">
 
 
-<!-- ===================== -->
-<!-- 1. 현대해상 -->
-<!-- ===================== -->
+
+<!-- =====================
+1. 현대해상
+===================== -->
 
 <div class="card">
+
 
 <div class="logo-area">
 
@@ -339,36 +419,48 @@ alt="현대해상">
 
 </div>
 
+
 <div class="company-name">
+
 현대해상
+
 </div>
+
 
 <div class="phone-number">
 
 <a href="tel:05062791059">
+
 050-6279-1059
+
 </a>
 
 </div>
 
+
 <a
 class="quote-button"
+
 href="https://direct.hi.co.kr/service.do?m=28680681ee&cnc_no=0259&media_no=B294&companyId=426"
+
 target="_blank">
 
 보험료 확인하기
 
 </a>
 
+
 </div>
 
 
 
-<!-- ===================== -->
-<!-- 2. KB손해보험 -->
-<!-- ===================== -->
+
+<!-- =====================
+2. KB손해보험
+===================== -->
 
 <div class="card">
+
 
 <div class="logo-area">
 
@@ -378,36 +470,48 @@ alt="KB손해보험">
 
 </div>
 
+
 <div class="company-name">
+
 KB손해보험
+
 </div>
+
 
 <div class="phone-number">
 
 <a href="tel:16449134">
+
 1644-9134
+
 </a>
 
 </div>
 
+
 <a
 class="quote-button"
+
 href="https://direct.kbinsure.co.kr/websquare/promotion.jsp?pid=1090049&code=0195&page=step1"
+
 target="_blank">
 
 보험료 확인하기
 
 </a>
 
+
 </div>
 
 
 
-<!-- ===================== -->
-<!-- 3. DB손해보험 -->
-<!-- ===================== -->
+
+<!-- =====================
+3. DB손해보험
+===================== -->
 
 <div class="card">
+
 
 <div class="logo-area">
 
@@ -417,36 +521,48 @@ alt="DB손해보험">
 
 </div>
 
+
 <div class="company-name">
+
 DB손해보험
+
 </div>
+
 
 <div class="phone-number">
 
 <a href="tel:15660626">
+
 1566-0626
+
 </a>
 
 </div>
 
+
 <a
 class="quote-button"
+
 href="https://www.directdb.co.kr/product/at/pvuatarc/step1/formStepPre.do?partner_code=C460&CNC=012"
+
 target="_blank">
 
 보험료 확인하기
 
 </a>
 
+
 </div>
 
 
 
-<!-- ===================== -->
-<!-- 4. 삼성화재 -->
-<!-- ===================== -->
+
+<!-- =====================
+4. 삼성화재
+===================== -->
 
 <div class="card">
+
 
 <div class="logo-area">
 
@@ -456,9 +572,13 @@ alt="삼성화재">
 
 </div>
 
+
 <div class="company-name">
+
 삼성화재
+
 </div>
+
 
 <div class="phone-number">
 
@@ -466,24 +586,30 @@ alt="삼성화재">
 
 </div>
 
+
 <a
 class="quote-button"
+
 href="https://direct.samsungfire.com/CR_MyAnycarWeb/overture_index.jsp?OTK=A2406AF0030"
+
 target="_blank">
 
 보험료 확인하기
 
 </a>
 
+
 </div>
 
 
 
-<!-- ===================== -->
-<!-- 5. 한화손해보험 -->
-<!-- ===================== -->
+
+<!-- =====================
+5. 한화손해보험
+===================== -->
 
 <div class="card">
+
 
 <div class="logo-area">
 
@@ -493,9 +619,13 @@ alt="한화손해보험">
 
 </div>
 
+
 <div class="company-name">
+
 한화손해보험
+
 </div>
+
 
 <div class="phone-number">
 
@@ -503,23 +633,28 @@ alt="한화손해보험">
 
 </div>
 
+
 <a
 class="quote-button"
+
 href="#">
 
 보험료 확인하기
 
 </a>
 
+
 </div>
 
 
 
-<!-- ===================== -->
-<!-- 6. AXA -->
-<!-- ===================== -->
+
+<!-- =====================
+6. AXA손해보험
+===================== -->
 
 <div class="card">
+
 
 <div class="logo-area">
 
@@ -529,15 +664,20 @@ alt="AXA손해보험">
 
 </div>
 
+
 <div class="company-name">
+
 AXA손해보험
+
 </div>
+
 
 <div class="phone-number">
 
 1670-9240
 
 </div>
+
 
 <a
 class="quote-button"
@@ -550,15 +690,18 @@ target="_blank">
 
 </a>
 
+
 </div>
 
 
 
-<!-- ===================== -->
-<!-- 7. 한화손보 Carrot -->
-<!-- ===================== -->
+
+<!-- =====================
+7. 한화손보 Carrot
+===================== -->
 
 <div class="card">
+
 
 <div class="logo-area">
 
@@ -568,15 +711,20 @@ alt="한화손보 Carrot">
 
 </div>
 
+
 <div class="company-name">
+
 한화손보 Carrot
+
 </div>
+
 
 <div class="phone-number">
 
 전화번호 입력
 
 </div>
+
 
 <a
 class="quote-button"
@@ -589,15 +737,18 @@ target="_blank">
 
 </a>
 
+
 </div>
 
 
 
-<!-- ===================== -->
-<!-- 8. 흥국화재 -->
-<!-- ===================== -->
+
+<!-- =====================
+8. 흥국화재
+===================== -->
 
 <div class="card">
+
 
 <div class="logo-area">
 
@@ -607,9 +758,13 @@ alt="흥국화재">
 
 </div>
 
+
 <div class="company-name">
+
 흥국화재
+
 </div>
+
 
 <div class="phone-number">
 
@@ -617,13 +772,16 @@ alt="흥국화재">
 
 </div>
 
+
 <a
 class="quote-button"
+
 href="#">
 
 보험료 확인하기
 
 </a>
+
 
 </div>
 
