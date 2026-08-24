@@ -1,801 +1,335 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>인 다이렉트 스마트</title>
-
-<style>
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, "Noto Sans KR", sans-serif;
-  background: #f5f7fa;
-  color: #222;
-}
-
-
-/* =========================
-   상단 메인 영역 - P 스타일
-========================= */
-
-header {
-
-  height: 420px;
-
-  padding: 40px 20px;
-
-  background:
-    linear-gradient(
-      rgba(0,0,0,0.42),
-      rgba(0,0,0,0.42)
-    ),
-    url("main-bg.jpg") center/cover no-repeat;
-
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: center;
-
-  align-items: center;
-
-  text-align: center;
-
-  box-shadow:
-    0 4px 12px rgba(0,0,0,0.2);
-}
-
-
-/* 회사 로고 - 기존보다 작게 */
-
-.company-logo {
-
-  width: 200px;
-
-  max-height: 90px;
-
-  object-fit: contain;
-
-  background: white;
-
-  padding: 5px 10px;
-
-  margin-bottom: 15px;
-}
-
-
-/* 회사명 */
-
-h1 {
-
-  margin: 0;
-
-  color: white;
-
-  font-size: 2.2rem;
-
-  font-weight: 700;
-
-  letter-spacing: -1px;
-}
-
-
-/* "인" 파란색 */
-
-h1 .in {
-
-  color: #007bff;
-}
-
-
-/* 상담전화 */
-
-.main-phone {
-
-  margin-top: 10px;
-
-  padding: 8px 16px;
-
-  border-radius: 12px;
-
-  background:
-    rgba(255,255,255,0.20);
-
-  border: none;
-
-  color: #00aaff;
-
-  font-size: 1.3rem;
-
-  font-weight: 700;
-}
-
-
-
-/* =========================
-   보험사 영역
-========================= */
-
-.wrap {
-
-  max-width: 1180px;
-
-  margin: auto;
-
-  padding: 55px 20px 80px;
-}
-
-
-.section-title {
-
-  text-align: center;
-
-  font-size: 28px;
-
-  margin-bottom: 35px;
-}
-
-
-
-/* =========================
-   보험사 카드
-========================= */
-
-.grid {
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0,1fr));
-
-  gap: 24px;
-}
-
-
-.card {
-
-  background: white;
-
-  border-radius: 20px;
-
-  padding: 25px 20px;
-
-  min-height: 210px;
-
-  text-align: center;
-
-  border: 1px solid #e8ebef;
-
-  box-shadow:
-    0 8px 24px rgba(0,0,0,0.08);
-
-  transition: 0.25s;
-}
-
-
-.card:hover {
-
-  transform: translateY(-6px);
-
-  box-shadow:
-    0 14px 30px rgba(0,0,0,0.15);
-}
-
-
-
-/* 보험사 로고 이미지 */
-
-.logo-area {
-
-  height: 90px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  margin-bottom: 10px;
-}
-
-
-.logo-area img {
-
-  max-width: 190px;
-
-  max-height: 75px;
-
-  object-fit: contain;
-}
-
-
-
-/* 보험사 이름 */
-
-.company-name {
-
-  font-size: 18px;
-
-  font-weight: 800;
-
-  margin-top: 5px;
-}
-
-
-
-/* 전화번호 */
-
-.phone-number {
-
-  margin-top: 10px;
-
-  font-size: 17px;
-
-  font-weight: 700;
-
-  color: #0878c9;
-}
-
-
-.phone-number a {
-
-  color: #0878c9;
-
-  text-decoration: none;
-}
-
-
-
-/* 보험료 확인 버튼 */
-
-.quote-button {
-
-  display: inline-block;
-
-  margin-top: 14px;
-
-  padding: 9px 18px;
-
-  border-radius: 25px;
-
-  background: #0878c9;
-
-  color: white;
-
-  font-size: 14px;
-
-  font-weight: 700;
-
-  text-decoration: none;
-
-  transition: 0.2s;
-}
-
-
-.quote-button:hover {
-
-  background: #055b99;
-}
-
-
-
-/* 하단 */
-
-footer {
-
-  background: #111820;
-
-  color: #bbb;
-
-  text-align: center;
-
-  padding: 25px 15px;
-}
-
-
-
-/* 태블릿 */
-
-@media(max-width:850px) {
-
-  .grid {
-
-    grid-template-columns:
-      repeat(2,1fr);
-  }
-}
-
-
-
-/* 스마트폰 */
-
-@media(max-width:520px) {
-
-  header {
-
-    height: 350px;
-  }
-
-
-  .company-logo {
-
-    width: 170px;
-  }
-
-
-  h1 {
-
-    font-size: 1.9rem;
-  }
-
-
-  .main-phone {
-
-    font-size: 1.1rem;
-  }
-
-
-  .grid {
-
-    grid-template-columns: 1fr;
-  }
-
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인 다이렉트 스마트</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Pretendard', Arial, sans-serif;
+      background-color: #f8f8f8;
+      color: #222;
+    }
+
+    header {
+      background:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url('main-bg.jpg') no-repeat center/cover;
+      height: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    header img.logo {
+      width: 200px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin: 0;
+      font-weight: 700;
+      color: white;
+    }
+
+    h1 span {
+      color: #007bff;
+    }
+
+    .phone {
+      margin-top: 10px;
+      font-size: 1.3rem;
+      color: #00aaff;
+      font-weight: 700;
+      background: rgba(255,255,255,0.2);
+      padding: 8px 16px;
+      border-radius: 12px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      padding: 60px 10%;
+      justify-items: center;
+      background-color: #fff;
+    }
+
+    .brand-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 200px;
+      min-height: 135px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .brand-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .brand-card img {
+      width: 100%;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .brand-card a {
+      text-decoration: none;
+      color: #222;
+      font-weight: 600;
+      display: block;
+    }
+
+    .phone-number {
+      font-size: 0.95rem;
+      color: #007bff;
+      margin-top: 6px;
+    }
+
+    .company-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #444;
+      margin-top: 5px;
+    }
+
+    footer {
+      background-color: #111;
+      color: #ccc;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 
 
 <body>
 
-
-
-<!-- =========================
-     상단
-========================= -->
-
 <header>
 
+  <img
+    src="logo.png"
+    alt="인 다이렉트 카보험 로고"
+    class="logo"
+  />
 
-<img
-  src="logo.png"
-  class="company-logo"
-  alt="인 다이렉트 스마트 로고">
+  <h1>
+    <span>인</span> 다이렉트 카보험
+  </h1>
 
-
-<h1>
-
-<span class="in">인</span> 다이렉트 스마트
-
-</h1>
-
-
-<div class="main-phone">
-
-상담전화 02-6479-7942~3
-
-</div>
-
+  <div class="phone">
+    상담전화 02-6479-7942~3
+  </div>
 
 </header>
 
 
+<main class="container">
 
 
-<main class="wrap">
+  <!-- 1. 현대해상 -->
+  <div class="brand-card">
 
+    <a
+      href="https://direct.hi.co.kr/service.do?m=28680681ee&cnc_no=0259&media_no=B294&companyId=426"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
 
-<h2 class="section-title">
+      <img
+        src="hyundai.png"
+        alt="현대해상"
+      />
 
-자동차보험 다이렉트 바로가기
+    </a>
 
-</h2>
+    <div class="phone-number">
+      050-6279-1059
+    </div>
 
+  </div>
 
 
-<div class="grid">
 
+  <!-- 2. KB손해보험 -->
+  <div class="brand-card">
 
+    <a
+      href="https://direct.kbinsure.co.kr/websquare/promotion.jsp?pid=1090049&code=0195&page=step1"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
 
-<!-- =====================
-1. 현대해상
-===================== -->
+      <img
+        src="kb.png"
+        alt="KB손해보험"
+      />
 
-<div class="card">
+    </a>
 
+    <div class="phone-number">
+      1644-9134
+    </div>
 
-<div class="logo-area">
+  </div>
 
-<img
-src="hyundai.png"
-alt="현대해상">
 
-</div>
 
+  <!-- 3. DB손해보험 -->
+  <div class="brand-card">
 
-<div class="company-name">
+    <a
+      href="https://www.directdb.co.kr/product/at/pvuatarc/step1/formStepPre.do?partner_code=C460&CNC=012"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
 
-현대해상
+      <img
+        src="db.png"
+        alt="DB손해보험"
+      />
 
-</div>
+    </a>
 
+    <div class="phone-number">
+      1566-0626
+    </div>
 
-<div class="phone-number">
+  </div>
 
-<a href="tel:05062791059">
 
-050-6279-1059
 
-</a>
+  <!-- 4. 삼성화재 -->
+  <div class="brand-card">
 
-</div>
+    <a
+      href="https://direct.samsungfire.com/CR_MyAnycarWeb/overture_index.jsp?OTK=A2406AF0030"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
 
+      <img
+        src="samsung.png"
+        alt="삼성화재"
+      />
 
-<a
-class="quote-button"
+    </a>
 
-href="https://direct.hi.co.kr/service.do?m=28680681ee&cnc_no=0259&media_no=B294&companyId=426"
+  </div>
 
-target="_blank">
 
-보험료 확인하기
 
-</a>
+  <!-- 5. 한화손해보험 -->
+  <div class="brand-card">
 
+    <img
+      src="hanwha.png"
+      alt="한화손해보험"
+    />
 
-</div>
+    <div class="phone-number">
+      050-6279-1060
+    </div>
 
+  </div>
 
 
 
-<!-- =====================
-2. KB손해보험
-===================== -->
+  <!-- 6. AXA손해보험 -->
+  <div class="brand-card">
 
-<div class="card">
+    <a
+      href="https://www.axa.co.kr/index_email_relay.jsp?sm_flag=N&site_acq_src=0104522&cmpid=co_able_dis_sb_auto&relay_lang_type=ko&go_url=%2FActionControler.action%3FscreenID%3DSHAI0000%26actionID%3DI01%26utm_source%3Dable%26utm_medium%3Daffiliate%26utm_campaign%3Dauto&cnc_no=alble0158"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
 
+      <img
+        src="axa.png"
+        alt="AXA손해보험"
+      />
 
-<div class="logo-area">
+    </a>
 
-<img
-src="kb.png"
-alt="KB손해보험">
+    <div class="phone-number">
+      1670-9240
+    </div>
 
-</div>
+  </div>
 
 
-<div class="company-name">
 
-KB손해보험
+  <!-- 7. 한화손보 캐롯 -->
+  <div class="brand-card">
 
-</div>
+    <a
+      href="https://www.carrotins.com/desktop/calculation/car/personal/?afccd=PA01209&afcDtcd=010"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
 
+      <img
+        src="carrot.png"
+        alt="한화손보 캐롯"
+      />
 
-<div class="phone-number">
+    </a>
 
-<a href="tel:16449134">
+  </div>
 
-1644-9134
 
-</a>
 
-</div>
+  <!-- 8. 흥국화재 -->
+  <div class="brand-card">
 
+    <img
+      src="heungkuk.png"
+      alt="흥국화재"
+    />
 
-<a
-class="quote-button"
+    <div class="phone-number">
+      050-6279-1061
+    </div>
 
-href="https://direct.kbinsure.co.kr/websquare/promotion.jsp?pid=1090049&code=0195&page=step1"
+  </div>
 
-target="_blank">
 
-보험료 확인하기
 
-</a>
+  <!-- 9. 하나손해보험 -->
+  <div class="brand-card">
 
+    <img
+      src="hana.png"
+      alt="하나손해보험"
+    />
 
-</div>
+    <div class="company-name">
+      하나손해보험
+    </div>
 
+  </div>
 
-
-
-<!-- =====================
-3. DB손해보험
-===================== -->
-
-<div class="card">
-
-
-<div class="logo-area">
-
-<img
-src="db.png"
-alt="DB손해보험">
-
-</div>
-
-
-<div class="company-name">
-
-DB손해보험
-
-</div>
-
-
-<div class="phone-number">
-
-<a href="tel:15660626">
-
-1566-0626
-
-</a>
-
-</div>
-
-
-<a
-class="quote-button"
-
-href="https://www.directdb.co.kr/product/at/pvuatarc/step1/formStepPre.do?partner_code=C460&CNC=012"
-
-target="_blank">
-
-보험료 확인하기
-
-</a>
-
-
-</div>
-
-
-
-
-<!-- =====================
-4. 삼성화재
-===================== -->
-
-<div class="card">
-
-
-<div class="logo-area">
-
-<img
-src="samsung.png"
-alt="삼성화재">
-
-</div>
-
-
-<div class="company-name">
-
-삼성화재
-
-</div>
-
-
-<div class="phone-number">
-
-전화번호 입력
-
-</div>
-
-
-<a
-class="quote-button"
-
-href="https://direct.samsungfire.com/CR_MyAnycarWeb/overture_index.jsp?OTK=A2406AF0030"
-
-target="_blank">
-
-보험료 확인하기
-
-</a>
-
-
-</div>
-
-
-
-
-<!-- =====================
-5. 한화손해보험
-===================== -->
-
-<div class="card">
-
-
-<div class="logo-area">
-
-<img
-src="hanwha.png"
-alt="한화손해보험">
-
-</div>
-
-
-<div class="company-name">
-
-한화손해보험
-
-</div>
-
-
-<div class="phone-number">
-
-050-6279-1060
-
-</div>
-
-
-<a
-class="quote-button"
-
-href="#">
-
-보험료 확인하기
-
-</a>
-
-
-</div>
-
-
-
-
-<!-- =====================
-6. AXA손해보험
-===================== -->
-
-<div class="card">
-
-
-<div class="logo-area">
-
-<img
-src="axa.png"
-alt="AXA손해보험">
-
-</div>
-
-
-<div class="company-name">
-
-AXA손해보험
-
-</div>
-
-
-<div class="phone-number">
-
-1670-9240
-
-</div>
-
-
-<a
-class="quote-button"
-
-href="https://www.axa.co.kr/index_email_relay.jsp?sm_flag=N&site_acq_src=0104522&cmpid=co_able_dis_sb_auto&relay_lang_type=ko&go_url=%2FActionControler.action%3FscreenID%3DSHAI0000%26actionID%3DI01%26utm_source%3Dable%26utm_medium%3Daffiliate%26utm_campaign%3Dauto&cnc_no=alble0158"
-
-target="_blank">
-
-보험료 확인하기
-
-</a>
-
-
-</div>
-
-
-
-
-<!-- =====================
-7. 한화손보 Carrot
-===================== -->
-
-<div class="card">
-
-
-<div class="logo-area">
-
-<img
-src="carrot.png"
-alt="한화손보 Carrot">
-
-</div>
-
-
-<div class="company-name">
-
-한화손보 Carrot
-
-</div>
-
-
-<div class="phone-number">
-
-전화번호 입력
-
-</div>
-
-
-<a
-class="quote-button"
-
-href="https://www.carrotins.com/desktop/calculation/car/personal/?afccd=PA01209&afcDtcd=010"
-
-target="_blank">
-
-보험료 확인하기
-
-</a>
-
-
-</div>
-
-
-
-
-<!-- =====================
-8. 흥국화재
-===================== -->
-
-<div class="card">
-
-
-<div class="logo-area">
-
-<img
-src="heungkuk.png"
-alt="흥국화재">
-
-</div>
-
-
-<div class="company-name">
-
-흥국화재
-
-</div>
-
-
-<div class="phone-number">
-
-050-6279-1061
-
-</div>
-
-
-<a
-class="quote-button"
-
-href="#">
-
-보험료 확인하기
-
-</a>
-
-
-</div>
-
-
-</div>
 
 </main>
 
 
-
 <footer>
-
-© 2026 인 다이렉트 스마트 | All Rights Reserved.
-
+  © 2026 인 다이렉트 스마트 | All Rights Reserved.
 </footer>
 
 
